@@ -1,0 +1,1 @@
+_This article assumes the reader has basic knowledge of EDI structures and terminology_
