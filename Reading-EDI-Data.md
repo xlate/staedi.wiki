@@ -1,4 +1,3 @@
-# Reading EDI Data
 _This article assumes the reader has basic knowledge of EDI structures and terminology_
 
 Reading EDI data using StAEDI allows you to receive a stream of events representing the data in an EDI document. Suppose we have a very simple example of an X12 interchange acknowledgement.
