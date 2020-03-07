@@ -1,2 +1,2 @@
-[Home](/)
-[Reading EDI Data (Simple)](Reading-EDI-Data-(Simple))
+* [Home](Index)
+* [Reading EDI Data (Simple)](Reading-EDI-Data-(Simple))
