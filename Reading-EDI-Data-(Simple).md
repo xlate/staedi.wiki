@@ -1,12 +1,13 @@
 _This article assumes the reader has basic knowledge of EDI structures and terminology_
 
-Reading EDI data using StAEDI allows you to receive a stream of events representing the data in an EDI document. Suppose we have a very simple example of an X12 interchange acknowledgement.
+Reading EDI data using StAEDI allows you to receive a stream of events representing the data in an EDI document.
+Suppose we have a very simple example of an X12 interchange acknowledgement.
 ```
 ISA*00*          *00*          *ZZ*Receiver       *ZZ*Sender         *203001*1430*^*00501*000000001*0*P*:~
 TA1*000000050*200229*1200*A*000~
 IEA*1*000000001~
 ```
-To retrieve the acknowledgement status from the file (elements TA104 and TA105), a basic program using StAEDI could be as follows. 
+To retrieve the acknowledgement status from the file (elements TA104 and TA105), a basic program using StAEDI could be as follows.
 ```java
 package com.example;
 
@@ -37,16 +38,16 @@ public class ReadInterchangeAcknowledgementTest {
                 event = reader.next();
 
                 if (event == EDIStreamEvent.START_SEGMENT) {
-                    /* (4) 
-                     * Each time a segment is encountered, save the 
+                    /* (4)
+                     * Each time a segment is encountered, save the
                      * segment tag in a local variable */
                     segment = reader.getText();
                 } else if (event == EDIStreamEvent.ELEMENT_DATA) {
                     if ("TA1".equals(segment)) {
-                        /* (5) 
+                        /* (5)
                          * When reading element data, if the current
-                         * segment is TA1 and the current element is 
-                         * in either position 4 or 5, save the element 
+                         * segment is TA1 and the current element is
+                         * in either position 4 or 5, save the element
                          * data in a local variable */
                         if (reader.getLocation().getElementPosition() == 4) {
                             ta104 = reader.getText();
@@ -62,4 +63,5 @@ public class ReadInterchangeAcknowledgementTest {
     }
 }
 ```
-In this example, the code is focused on retrieving only two elements from the EDI data (TA104 and TA105) and ultimately testing whether they contain specific values.
+In this example, the code is focused on retrieving only two elements from the EDI data (TA104 and TA105) and
+ultimately testing whether they contain specific values.
