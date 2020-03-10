@@ -57,12 +57,7 @@ implementation is defined by the `<implementation>` element that follows.
 When defining an implementation of a segment or loop structure, the developer may either include
 or omit the structures components. If a component is omitted it is considered to be "not used" in that implementation.
 
-Consider the following fictional segment definition and implementation. A simple transaction containing
-a single segment (S13) is defined along with an implementation that allows for two occurrences. The
-occurrences are differentiated using the declared discriminator element, the first position. The differences
-between the two occurrences are noted in the comments of the schema. If an implementation of a loop, segment,
-composite, or element does not declare `minOccurs` or `maxOccurs`, the value is inherited from the standard. If
-the standard does not declare the same attributes, the defaults are `0` for `minOccurs` and `1` for `maxOccurs`.
+Consider the following fictional segment definition and implementation.
 
 ```xml
 <schema xmlns="http://xlate.io/EDISchema/v3">
@@ -124,3 +119,16 @@ the standard does not declare the same attributes, the defaults are `0` for `min
   </segmentType>
 </schema>
 ```
+
+A simple transaction containing a single segment (S13) is defined along with an implementation that
+allows for two occurrences. The differences between the two occurrences are noted in the comments of the schema.
+
+The occurrences are differentiated using an element referenced by the `discriminator` attribute
+(the first position in the example). When using the `discriminator` attribute, the corresponding `element` _must_ contain
+an enumeration of values that uniquely identifies the segment/loop occurrence from its peers (segments/loops
+of the same type in the standard).
+
+If an implementation of a loop, segment,
+composite, or element does not declare `minOccurs` or `maxOccurs`, the value is inherited from the standard. If
+the standard does not declare the same attributes, the defaults are `0` for `minOccurs` and `1` for `maxOccurs`.
+
