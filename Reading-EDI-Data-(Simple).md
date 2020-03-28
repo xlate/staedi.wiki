@@ -3,7 +3,7 @@ _This article assumes the reader has basic knowledge of EDI structures and termi
 Reading EDI data using StAEDI allows you to receive a stream of events representing the data in an EDI document.
 Suppose we have a very simple example of an X12 interchange acknowledgement.
 ```
-ISA*00*          *00*          *ZZ*Receiver       *ZZ*Sender         *203001*1430*^*00501*000000001*0*P*:~
+ISA*00*          *00*          *ZZ*Receiver       *ZZ*Sender         *200301*1430*^*00501*000000001*0*P*:~
 TA1*000000050*200229*1200*A*000~
 IEA*1*000000001~
 ```
