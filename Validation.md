@@ -132,3 +132,44 @@ If an implementation of a loop, segment,
 composite, or element does not declare `minOccurs` or `maxOccurs`, the value is inherited from the standard. If
 the standard does not declare the same attributes, the defaults are `0` for `minOccurs` and `1` for `maxOccurs`.
 
+## Lax Validation (since 1.6.0)
+There may be times where you wish to relax validation for the content of some elements, but still ensure segments are received in the correct sequence. This is supported using the `any` schema element as a child of `compositeType` and `segmentType` definitions. When `any` is used in a `segmentType`, validation will succeed for any simple or composite element encountered in the segment while parsing (except for binary data). Similarly, when `any` is used in a `compositeType`, validation will success for any component element in the composite.
+
+```xml
+<elementType name="E0143" number="143" base="string" minLength="3" maxLength="3"/>
+<elementType name="E0329" number="329" base="string" minLength="4" maxLength="9" />
+
+<compositeType name="C900">
+  <sequence>
+    <element type="E0143" minOccurs="1" />
+    <element type="E0329" />
+    <!-- 
+      Two (2) additional components MAY appear in C900 (maxOccurs = 2).
+      The first component is REQUIRED due to 'minOccurs' 
+    -->
+    <any minOccurs="1" maxOccurs="2" />
+  </sequence>
+<compositeType>
+
+<segmentType name="FOO">
+  <sequence>
+    <element type="E0143" minOccurs="1" />
+    <composite type="C900" />
+    <!-- 
+      Five (5) additional elements and/or composites MAY appear in segment FOO (maxOccurs = 5).
+      None of the undefined elements are required (minOccurs = 0 by default)
+    -->
+    <any maxOccurs="5" />
+  </sequence>
+<segmentType>
+
+<segmentType name="BAR">
+  <sequence>
+    <!-- 
+      Twenty (20) elements and/or composites MAY appear in segment BAR (maxOccurs = 20).
+      None of the undefined elements are required (minOccurs = 0 by default)
+    -->
+    <any maxOccurs="20" />
+  </sequence>
+<segmentType>
+```
