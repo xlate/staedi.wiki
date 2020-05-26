@@ -1,5 +1,6 @@
 _This article assumes the reader has basic knowledge of EDI structures and terminology_
 
+# Writing EDI
 Writing EDI using StAEDI requires a program to emit events to the output in the order in which they
 must occur in the resulting EDI document. The formatting and optional validation of the data is
 handled by the StAEDI.
@@ -72,3 +73,6 @@ public class WriteInterchangeAcknowledgement {
     }
 }
 ```
+
+# Alternate Character Encoding
+By default, StAEDI will write EDI output using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamWriter` (via `EDIOutputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
