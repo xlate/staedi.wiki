@@ -1,5 +1,5 @@
 _This article assumes the reader has basic knowledge of EDI structures and terminology_
-
+# Reading EDI
 Reading EDI data using StAEDI allows you to receive a stream of events representing the data in an EDI document.
 Suppose we have a very simple example of an X12 interchange acknowledgement.
 ```
@@ -65,3 +65,6 @@ public class ReadInterchangeAcknowledgementTest {
 ```
 In this example, the code is focused on retrieving only two elements from the EDI data (TA104 and TA105) and
 ultimately testing whether they contain specific values.
+
+# Alternate Character Encoding
+By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
