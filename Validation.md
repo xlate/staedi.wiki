@@ -3,7 +3,7 @@
 Validation of EDI data is performed when reading or writing a stream of data
 using a schema object. All schemas are instantiated using a `SchemaFactory`,
 by providing an `InputStream` or `URL` to a schema definition declared using
-[EDI schema syntax](https://github.com/xlate/staedi/blob/master/src/main/resources/schema/EDISchema-v3.xsd).
+[EDI schema syntax](https://github.com/xlate/staedi/blob/master/src/main/resources/schema/EDISchema-v4.xsd).
 StAEDI supports two types of schemas - a control schema and a transaction schema.
 
 ### Control Schemas
