@@ -9,4 +9,7 @@
 * Fresno (Commercial)
   * About
   * License
+  * Installation
+  * Configuration
+  * Usage
   * FAQ
