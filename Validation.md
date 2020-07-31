@@ -60,7 +60,7 @@ or omit the structures components. If a component is omitted it is considered to
 Consider the following fictional segment definition and implementation.
 
 ```xml
-<schema xmlns="http://xlate.io/EDISchema/v3">
+<schema xmlns="http://xlate.io/EDISchema/v4">
   <transaction>
     <sequence>
       <segment type="S13" maxOccurs="5" />
@@ -143,9 +143,9 @@ There may be times where you wish to relax validation for the content of some el
   <sequence>
     <element type="E0143" minOccurs="1" />
     <element type="E0329" />
-    <!-- 
+    <!--
       Two (2) additional components MAY appear in C900 (maxOccurs = 2).
-      The first component is REQUIRED due to 'minOccurs' 
+      The first component is REQUIRED due to 'minOccurs'
     -->
     <any minOccurs="1" maxOccurs="2" />
   </sequence>
@@ -155,7 +155,7 @@ There may be times where you wish to relax validation for the content of some el
   <sequence>
     <element type="E0143" minOccurs="1" />
     <composite type="C900" />
-    <!-- 
+    <!--
       Five (5) additional elements and/or composites MAY appear in segment FOO (maxOccurs = 5).
       None of the undefined elements are required (minOccurs = 0 by default)
     -->
@@ -165,7 +165,7 @@ There may be times where you wish to relax validation for the content of some el
 
 <segmentType name="BAR">
   <sequence>
-    <!-- 
+    <!--
       Twenty (20) elements and/or composites MAY appear in segment BAR (maxOccurs = 20).
       None of the undefined elements are required (minOccurs = 0 by default)
     -->
