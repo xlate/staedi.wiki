@@ -179,6 +179,7 @@ public class ReadFuncAcknowledgement {
         EDIInputFactory factory = EDIInputFactory.newFactory();
         JsonObject result = null;
 
+        // Any InputStream can be used to create an `EDIStreamReader`
         try (InputStream stream = new FileInputStream("simple997.edi");
              EDIStreamReader reader = factory.createEDIStreamReader(stream)) {
 
@@ -194,24 +195,29 @@ public class ReadFuncAcknowledgement {
 
                 switch (event) {
                 case START_INTERCHANGE:
+                    // Called at the beginning of the EDI stream once the X12 dialect is confirmed
                     builder = Json.createObjectBuilder();
                     buildStack.offer(builder);
                     break;
                 case END_INTERCHANGE:
+                    // Called following the IEA segment
                     result = builder.build();
                     break;
 
                 case START_GROUP:
+                    // Called prior to the start of the GS segment
                     builder = Json.createObjectBuilder();
                     buildStack.offer(builder);
                     break;
                 case END_GROUP:
+                    // Called following the GE segment
                     JsonObjectBuilder groupBuilder = buildStack.removeLast();
                     builder = buildStack.peekLast();
                     builder.add(reader.getReferenceCode(), groupBuilder);
                     break;
 
                 case START_TRANSACTION:
+                    // Called prior to the start of the ST segment
                     builder = Json.createObjectBuilder();
                     buildStack.offer(builder);
                     // Set a boolean so that when the ST segment is complete, our code
@@ -221,16 +227,23 @@ public class ReadFuncAcknowledgement {
                     transactionBeginSegment = true;
                     break;
                 case END_TRANSACTION:
+                    // Called following the SE segment
                     JsonObjectBuilder transactionBuilder = buildStack.removeLast();
                     builder = buildStack.peekLast();
                     builder.add(reader.getReferenceCode(), transactionBuilder);
                     break;
 
                 case START_LOOP:
+                    // Called before the start of the segment that begins a loop.
+                    // The loop's `code` from the schema can be obtained by a call
+                    // to `reader.getReferenceCode()`
                     builder = Json.createObjectBuilder();
                     buildStack.offer(builder);
                     break;
                 case END_LOOP:
+                    // Called following the end of the segment that ends a loop.
+                    // The loop's `code` from the schema can be obtained by a call
+                    // to `reader.getReferenceCode()`
                     JsonObjectBuilder loopBuilder = buildStack.removeLast();
                     builder = buildStack.peekLast();
                     builder.add(reader.getReferenceCode(), loopBuilder);
@@ -247,7 +260,8 @@ public class ReadFuncAcknowledgement {
                          * the transaction.
                          */
                         SchemaFactory schemaFactory = SchemaFactory.newFactory();
-                        Schema schema = schemaFactory.createSchema(getClass().getResource("/x12/EDISchema997.xml"));
+                        // Any InputStream or URL can be used to create a `Schema`
+                        Schema schema = schemaFactory.createSchema(new FileInputStream("EDISchema997.xml"));
                         reader.setTransactionSchema(schema);
                     }
                     transactionBeginSegment = false;
