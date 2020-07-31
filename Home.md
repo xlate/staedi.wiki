@@ -6,7 +6,7 @@ process only certain events in the input stream such as segment begin events.
 StAEDI is licensed under [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0.txt)
 
 # Index
-* [Home](Home - this page)
+* [Home](Home) - this page
 * Reading EDI
   * [Simple Example](Reading-EDI-Data-(Simple))
   * [JSON Conversion](Reading-EDI-Data-(JSON-Conversion))
