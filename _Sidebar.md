@@ -1,6 +1,8 @@
 * [Home](Home)
 * Reading EDI
-  * [Simple](Reading-EDI-Data-(Simple))
+  * [Simple Example](Reading-EDI-Data-(Simple))
+  * [JSON Conversion](Reading-EDI-Data-(JSON-Conversion))
+  * [Configuration](Reading-EDI-Data-(Configuration))
 * [Writing EDI (Simple)](Writing-EDI-Data-(Simple))
 * [Validation](Validation)
 * [Support](Support)

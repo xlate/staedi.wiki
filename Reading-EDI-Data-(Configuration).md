@@ -1,0 +1,39 @@
+_This article assumes the reader has basic knowledge of EDI structures and terminology_
+# EDI Stream Reader Configuration
+The `EDIStreamReader` can be configured using several properties (set on the `EDIInputFactory`) to modify the reader's behavior.
+
+```java
+// Create an EDIInputFactory
+EDIInputFactory factory = EDIInputFactory.newFactory();
+factory.setProperty(EDIInputFactory.EDI_VALIDATE_CONTROL_CODE_VALUES, false);
+
+// Obtain an InputStream of the EDI document to read.
+InputStream stream = new FileInputStream(...);
+
+// Create an EDIStreamReader from the stream using the factory
+EDIStreamReader reader = factory.createEDIStreamReader(stream);
+
+// Continue processing with the reader...
+```
+1. [`EDI_VALIDATE_CONTROL_STRUCTURE`](Disable-Validation-of-Control-Structures)
+2. [`EDI_VALIDATE_CONTROL_CODE_VALUES`](Disable-Validation-of-Control-Codes)
+3. [`XML_DECLARE_TRANSACTION_XMLNS`](Declare-XML-Namespaces-on-TRANSACTION-element)
+
+## Disable Validation of Control Structures
+Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers).
+
+If you wish to disable the validation of control the structure, including field sizes and types, set the `EDIInputFactory.EDI_VALIDATE_CONTROL_STRUCTURE` property to `false`
+on an instance of `EDIInputFactory` prior to creating a new `EDIStreamReader`.
+
+## Disable Validation of Control Codes
+Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers). This validation includes checking that some fields contain one of an enumerated list of values (e.g. a known transaction set code in X12 segment ST, element 1).
+
+If you wish to disable the validation of the code values but keep the validation of the structure, including field sizes and types, set the `EDIInputFactory.EDI_VALIDATE_CONTROL_CODE_VALUES` property to `false` on an instance of `EDIInputFactory` prior to creating a new `EDIStreamReader`, as shown below.
+
+## Declare XML Namespaces on TRANSACTION element
+When using the `XMLStreamReader` produced by StAEDI's `EDIInputFactory`, this property will generate the StAEDI XML namespace attributes on the `TRANSACTION` element.
+The namespaces are declared in the `EDINamespaces` class. This behavior may be desirable when reading EDI-as-XML and you wish to split the resulting XML data into separate
+files, one per transaction, and still keep track of the XML namespaces.
+
+# Alternate Character Encoding
+By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
