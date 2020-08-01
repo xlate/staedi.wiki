@@ -1,5 +1,5 @@
 _This article assumes the reader has basic knowledge of EDI structures and terminology_
-# EDI Stream Reader Configuration
+# EDIStreamReader Configuration
 The `EDIStreamReader` can be configured using several properties (set on the `EDIInputFactory`) to modify the reader's behavior.
 
 ```java

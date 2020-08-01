@@ -11,7 +11,9 @@ StAEDI is licensed under [Apache License 2.0](http://www.apache.org/licenses/LIC
   * [Simple Example](Reading-EDI-Data-(Simple))
   * [JSON Conversion](Reading-EDI-Data-(JSON-Conversion))
   * [Configuration](Reading-EDI-Data-(Configuration))
-* [Writing EDI (Simple)](Writing-EDI-Data-(Simple))
+* Writing EDI
+  * [Simple Examples](Writing-EDI-Data-(Simple))
+  * [Configuration](Writing-EDI-Data-(Configuration))
 * [Validation](Validation)
 * [Support](Support)
 * Fresno (Commercial)
