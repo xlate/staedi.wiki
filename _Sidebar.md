@@ -9,8 +9,8 @@
 * [Validation](Validation)
 * [Support](Support)
 * Fresno (Commercial)
-  * Installation
-  * Usage
+  * [Installation](Fresno-Installation)
+  * [Usage](Fresno-Usage)
   * Configuration
   * [Support](Fresno-Commercial-Support)
   * FAQ
