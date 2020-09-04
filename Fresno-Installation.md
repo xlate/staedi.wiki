@@ -64,3 +64,8 @@ volumes:
    fresnoschemas: {}
    postgresdata01: {}
 ```
+To start the containers using `docker-compose` run the following commands. The `--force-recreate` option will create fresh containers for the versions specified in the YAML file - particularly useful when updating to a newer version.
+```
+docker-compose up --force-recreate -d
+docker image prune -f
+```
