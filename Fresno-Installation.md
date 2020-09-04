@@ -28,14 +28,14 @@ are not intended to demonstrate security.
 If you will be using Fresno's file interface feature, the `/var/lib/fresno/data` mount point should be bound to an OS directory that is readable
 and writable for UID `1001`.
 
-**The version for `services.fresno.image` in the sample below (`1.0.0`) should be updated to the version of Fresno you intend to run.**
+**The version for `services.fresno.image` in the sample below (`1.0.1`) should be updated to the version of Fresno you intend to run.** See https://github.com/xlate/fresno-info/blob/master/README.md for the current release version.
 ```yaml
 version: '3.3'
 networks:
    fresnonet: null
 services:
    fresno:
-      image: registry.xlate.io/xlate/fresno:1.0.0
+      image: registry.xlate.io/xlate/fresno:1.0.1
       networks:
       - fresnonet
       ports:
