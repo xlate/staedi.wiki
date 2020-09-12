@@ -19,10 +19,10 @@ EDIStreamWriter writer = factory.createEDIStreamWriter(System.out);
 // Continue processing with the writer...
 ```
 
-1. [`PRETTY_PRINT`](Pretty-Print)
-2. [`TRUNCATE_EMPTY_ELEMENTS`](Truncate-Empty-Elements)
-3. [Delimiters](Delimiters)
-4. [`FORMAT_ELEMENTS`](Format-Elements)
+1. [`PRETTY_PRINT`](#pretty-print)
+2. [`TRUNCATE_EMPTY_ELEMENTS`](#truncate-empty-elements)
+3. [Delimiters](#delimiters)
+4. [`FORMAT_ELEMENTS`](#format-elements)
 
 ## Pretty Print
 Setting this value to `true` will configure the writer to output a line separate string (as determined by the `line.separator` system property).

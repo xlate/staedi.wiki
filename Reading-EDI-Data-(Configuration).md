@@ -15,9 +15,9 @@ EDIStreamReader reader = factory.createEDIStreamReader(stream);
 
 // Continue processing with the reader...
 ```
-1. [`EDI_VALIDATE_CONTROL_STRUCTURE`](Disable-Validation-of-Control-Structures)
-2. [`EDI_VALIDATE_CONTROL_CODE_VALUES`](Disable-Validation-of-Control-Codes)
-3. [`XML_DECLARE_TRANSACTION_XMLNS`](Declare-XML-Namespaces-on-TRANSACTION-element)
+1. [`EDI_VALIDATE_CONTROL_STRUCTURE`](#disable-validation-of-control-structures)
+2. [`EDI_VALIDATE_CONTROL_CODE_VALUES`](#disable-validation-of-control-codes)
+3. [`XML_DECLARE_TRANSACTION_XMLNS`](#declare-xml-namespaces-on-transaction-element)
 
 ## Disable Validation of Control Structures
 Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers).
