@@ -25,11 +25,11 @@ EDIStreamWriter writer = factory.createEDIStreamWriter(System.out);
 4. [`FORMAT_ELEMENTS`](#format-elements)
 
 ## Pretty Print
-Setting this value to `true` will configure the writer to output a line separate string (as determined by the `line.separator` system property).
+Setting this value to `true` will configure the writer to output a line separate string (as determined by the `line.separator` system property).<br>
 Default: `false`
 
 ## Truncate Empty Elements
-Setting this value to `true` indicates to the writer that trailing empty elements should not be written to the output.
+Setting this value to `true` indicates to the writer that trailing empty elements should not be written to the output.<br>
 Default: `false`
 
 For example, the following two segments are the same, with the exception that the first example has trailing empty segments present in the ouput.
@@ -49,8 +49,8 @@ The delimiters used in the output may be configured using the following configur
 Note, when writing EDIFACT data and any of the delimiters have been specified, the writer will automatically output a `UNA` segment with the configured delimiters (or the default values for those that have not been configured).
 
 ## Format Elements
-Since: version 1.11
-Setting this value to `true` will configure the writer to format element values to meet minimum length requirements. Use of this configuration option is dependent upon the use of a schema. Depending on which segment is being written, either the control schema (`EDIStreamWriter#setControlSchema`) or the transaction schema (`EDIStreamWriter#setTransactionSchema`) will be consulted for the type and length requirements. Padding occurs before the minimum length is validated using the same schema.
+Since: version 1.11<br>
+Setting this value to `true` will configure the writer to format element values to meet minimum length requirements. Use of this configuration option is dependent upon the use of a schema. Depending on which segment is being written, either the control schema (`EDIStreamWriter#setControlSchema`) or the transaction schema (`EDIStreamWriter#setTransactionSchema`) will be consulted for the type and length requirements. Padding occurs before the minimum length is validated using the same schema.<br>
 Default: `false`
 
 For example, if an element has a minimum length of 10 and an application writes the value `"VALUE"`, the string actually written to the output EDI stream will be padded to `"VALUE     "`, which has 5 trailing spaces.
