@@ -18,6 +18,7 @@ EDIStreamReader reader = factory.createEDIStreamReader(stream);
 1. [`EDI_VALIDATE_CONTROL_STRUCTURE`](#disable-validation-of-control-structures)
 2. [`EDI_VALIDATE_CONTROL_CODE_VALUES`](#disable-validation-of-control-codes)
 3. [`XML_DECLARE_TRANSACTION_XMLNS`](#declare-xml-namespaces-on-transaction-element)
+4. [`EDI_IGNORE_EXTRANEOUS_CHARACTERS`](#ignore-extraneous-characters)
 
 ## Disable Validation of Control Structures
 Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers).
@@ -34,6 +35,11 @@ If you wish to disable the validation of the code values but keep the validation
 When using the `XMLStreamReader` produced by StAEDI's `EDIInputFactory`, this property will generate the StAEDI XML namespace attributes on the `TRANSACTION` element.
 The namespaces are declared in the `EDINamespaces` class. This behavior may be desirable when reading EDI-as-XML and you wish to split the resulting XML data into separate
 files, one per transaction, and still keep track of the XML namespaces.
+
+## Ignore Extraneous Characters
+Since: `1.13`<br>
+Default: `false`<br>
+When set to true, non-graphical, control characters will be ignored in the EDI input stream. This includes characters ranging from 0x00 through 0x1F and 0x7F.
 
 # Alternate Character Encoding
 By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
