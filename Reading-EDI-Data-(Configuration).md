@@ -39,7 +39,7 @@ files, one per transaction, and still keep track of the XML namespaces.
 ## Ignore Extraneous Characters
 Since: `1.13`<br>
 Default: `false`<br>
-When set to true, non-graphical, control characters will be ignored in the EDI input stream. This includes characters ranging from 0x00 through 0x1F and 0x7F.
+When set to true, non-graphical, control characters will be ignored in the EDI input stream when not used as delimiters. This includes characters ranging from 0x00 through 0x1F and 0x7F.
 
 # Alternate Character Encoding
 By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
