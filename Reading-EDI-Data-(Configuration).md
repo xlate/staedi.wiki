@@ -19,6 +19,8 @@ EDIStreamReader reader = factory.createEDIStreamReader(stream);
 2. [`EDI_VALIDATE_CONTROL_CODE_VALUES`](#disable-validation-of-control-codes)
 3. [`XML_DECLARE_TRANSACTION_XMLNS`](#declare-xml-namespaces-on-transaction-element)
 4. [`EDI_IGNORE_EXTRANEOUS_CHARACTERS`](#ignore-extraneous-characters)
+5. [`JSON_NULL_EMPTY_ELEMENTS`](#treat-empty-elements-as-json-null)
+6. [`JSON_OBJECT_ELEMENTS`](#simple-elements-as-json-objects)
 
 ## Disable Validation of Control Structures
 Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers).
@@ -40,6 +42,16 @@ files, one per transaction, and still keep track of the XML namespaces.
 Since: `1.13`<br>
 Default: `false`<br>
 When set to true, non-graphical, control characters will be ignored in the EDI input stream when not used as delimiters. This includes characters ranging from 0x00 through 0x1F and 0x7F.
+
+## Treat Empty Elements as JSON Null
+Since: `1.14`<br>
+Default: `false`<br>
+When set to true, simple data elements not containing data will be represented via the JSON parsers as a `null` value.
+
+## Simple Elements as JSON Objects
+Since: `1.14`<br>
+Default: `false`<br>
+When set to true, simple data elements will be represented via the JSON parsers as JSON objects. When false, simple elements will be JSON primitive values (string, number) in the data array of their containing structures.
 
 # Alternate Character Encoding
 By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
