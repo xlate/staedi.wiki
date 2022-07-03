@@ -21,6 +21,7 @@ EDIStreamReader reader = factory.createEDIStreamReader(stream);
 4. [`EDI_IGNORE_EXTRANEOUS_CHARACTERS`](#ignore-extraneous-characters)
 5. [`JSON_NULL_EMPTY_ELEMENTS`](#treat-empty-elements-as-json-null)
 6. [`JSON_OBJECT_ELEMENTS`](#simple-elements-as-json-objects)
+7. [`XML_USE_SEGMENT_IMPLEMENTATION_CODES`](#use-segment-implementation-codes-as-xml-elements)
 
 ## Disable Validation of Control Structures
 Out of the box, instances of `EDIStreamReader` will validate the control structures of X12 and EDIFACT messages (interchange, group, and transaction headers and trailers).
@@ -52,6 +53,11 @@ When set to true, simple data elements not containing data will be represented v
 Since: `1.14`<br>
 Default: `false`<br>
 When set to true, simple data elements will be represented via the JSON parsers as JSON objects. When false, simple elements will be JSON primitive values (string, number) in the data array of their containing structures.
+
+## Use Segment Implementation Codes as XML Elements
+Since: `1.21`<br>
+Default: `false`<br>
+When set to true, the XML elements representing segments in an EDI implementation schema will be named according to the schema-defined `code` attribute for the segment.
 
 # Alternate Character Encoding
 By default, StAEDI will read EDI input using the UTF-8 standard character set. The character set may be overridden by creating an instance of `EDIStreamReader` (via `EDIInputFactory`) with the name of an alternate `Charset`. Names of `Charset`s that return `true` for a call to `Charset#isSupported` may be used.
