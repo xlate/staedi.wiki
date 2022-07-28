@@ -187,6 +187,7 @@ public class ReadFuncAcknowledgement {
             boolean transactionBeginSegment = false;
             Deque<JsonObjectBuilder> buildStack = new ArrayDeque<>();
             JsonObjectBuilder builder = null;
+            JsonArrayBuilder transactions = null;
             JsonArrayBuilder segmentBuilder = null;
             JsonArrayBuilder compositeBuilder = null;
 
@@ -208,10 +209,12 @@ public class ReadFuncAcknowledgement {
                     // Called prior to the start of the GS segment
                     builder = Json.createObjectBuilder();
                     buildStack.offer(builder);
+                    transactions = Json.createArrayBuilder();
                     break;
                 case END_GROUP:
                     // Called following the GE segment
                     JsonObjectBuilder groupBuilder = buildStack.removeLast();
+                    groupBuilder.add("TRANSACTIONS", transactions);
                     builder = buildStack.peekLast();
                     builder.add(reader.getReferenceCode(), groupBuilder);
                     break;
@@ -229,8 +232,8 @@ public class ReadFuncAcknowledgement {
                 case END_TRANSACTION:
                     // Called following the SE segment
                     JsonObjectBuilder transactionBuilder = buildStack.removeLast();
+                    transactions.add(transactionBuilder);
                     builder = buildStack.peekLast();
-                    builder.add(reader.getReferenceCode(), transactionBuilder);
                     break;
 
                 case START_LOOP:
@@ -345,7 +348,11 @@ Resulting JSON output:
             "X",
             "005010X230"
         ],
-        "TRANSACTION": {
+        "GE": [
+            "1",
+            "000005"
+        ],
+        "TRANSACTIONS": [ {
             "ST": [
                 "997",
                 "0001"
@@ -390,11 +397,7 @@ Resulting JSON output:
                 "8",
                 "0001"
             ]
-        },
-        "GE": [
-            "1",
-            "000005"
-        ]
+        } ]
     },
     "IEA": [
         "1",
