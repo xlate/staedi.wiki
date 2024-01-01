@@ -1,4 +1,4 @@
-If you are interested in using StAEDI to process EDI data in your application, support is available. Please email contact@xlate.io for more information.
+If you are interested in using StAEDI to process EDI data in your application, commercial support is available. Please email contact@xlate.io for more information.
 
 Services provided include
 * **Development of EDI validation schemas** using your documentation (e.g. PDF)
