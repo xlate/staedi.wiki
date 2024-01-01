@@ -8,11 +8,3 @@
   * [Configuration](Writing-EDI-Data-(Configuration))
 * [Validation](Validation)
 * [Support](Support)
-* Fresno (Commercial)
-  * [Installation](Fresno-Installation)
-  * [Usage](Fresno-Usage)
-  * Configuration
-  * [Support](Fresno-Commercial-Support)
-  * FAQ
-  * About
-  * License
