@@ -16,10 +16,3 @@ StAEDI is licensed under [Apache License 2.0](http://www.apache.org/licenses/LIC
   * [Configuration](Writing-EDI-Data-(Configuration))
 * [Validation](Validation)
 * [Support](Support)
-* Fresno (Commercial)
-  * About
-  * License
-  * Installation
-  * Configuration
-  * Usage
-  * FAQ
